@@ -275,7 +275,7 @@
                 "vzKeymap.quickOpenKeys": {
                     "type": "boolean",
                     "default": true,
-                    "description": "Enables vz-style keys to move focus on the QuickOpen pickers\n(Ctrl+E, Ctrl+X, Ctrl+M)"
+                    "description": "Enables vz-style keys to move focus and accept items in QuickOpen pickers\n(Ctrl+E, Ctrl+X, Ctrl+R, Ctrl+C, Ctrl+Q R, Ctrl+Q C, Ctrl+Q E, Ctrl+Q X, Ctrl+D, Ctrl+M)"
                 },
                 "vzKeymap.renameInputKeys": {
                     "type": "boolean",
@@ -1678,13 +1678,68 @@
             },
             {
                 "key": "ctrl+e",
-                "command": "workbench.action.quickOpenNavigatePrevious",
-                "when": "inQuickOpen && !iconSelectBoxFocus && config.vzKeymap.quickOpenKeys"
+                "command": "quickInput.previous",
+                "when": "inQuickInput && quickInputType == 'quickPick' && !iconSelectBoxFocus && config.vzKeymap.quickOpenKeys"
             },
             {
                 "key": "ctrl+x",
-                "command": "workbench.action.quickOpenNavigateNext",
-                "when": "inQuickOpen && !iconSelectBoxFocus && config.vzKeymap.quickOpenKeys"
+                "command": "quickInput.next",
+                "when": "inQuickInput && quickInputType == 'quickPick' && !iconSelectBoxFocus && config.vzKeymap.quickOpenKeys"
+            },
+            {
+                "key": "ctrl+r",
+                "command": "quickInput.pagePrevious",
+                "when": "inQuickInput && quickInputType == 'quickPick' && !iconSelectBoxFocus && config.vzKeymap.quickOpenKeys"
+            },
+            {
+                "key": "ctrl+c",
+                "command": "quickInput.pageNext",
+                "when": "inQuickInput && quickInputType == 'quickPick' && !iconSelectBoxFocus && config.vzKeymap.quickOpenKeys"
+            },
+            {
+                "key": "ctrl+q ctrl+r",
+                "command": "quickInput.first",
+                "when": "inQuickInput && quickInputType == 'quickPick' && !iconSelectBoxFocus && config.vzKeymap.quickOpenKeys"
+            },
+            {
+                "key": "ctrl+q r",
+                "command": "quickInput.first",
+                "when": "inQuickInput && quickInputType == 'quickPick' && !iconSelectBoxFocus && config.vzKeymap.quickOpenKeys"
+            },
+            {
+                "key": "ctrl+q ctrl+c",
+                "command": "quickInput.last",
+                "when": "inQuickInput && quickInputType == 'quickPick' && !iconSelectBoxFocus && config.vzKeymap.quickOpenKeys"
+            },
+            {
+                "key": "ctrl+q c",
+                "command": "quickInput.last",
+                "when": "inQuickInput && quickInputType == 'quickPick' && !iconSelectBoxFocus && config.vzKeymap.quickOpenKeys"
+            },
+            {
+                "key": "ctrl+q ctrl+e",
+                "command": "quickInput.previousSeparator",
+                "when": "inQuickInput && quickInputType == 'quickPick' && !iconSelectBoxFocus && config.vzKeymap.quickOpenKeys"
+            },
+            {
+                "key": "ctrl+q e",
+                "command": "quickInput.previousSeparator",
+                "when": "inQuickInput && quickInputType == 'quickPick' && !iconSelectBoxFocus && config.vzKeymap.quickOpenKeys"
+            },
+            {
+                "key": "ctrl+q ctrl+x",
+                "command": "quickInput.nextSeparator",
+                "when": "inQuickInput && quickInputType == 'quickPick' && !iconSelectBoxFocus && config.vzKeymap.quickOpenKeys"
+            },
+            {
+                "key": "ctrl+q x",
+                "command": "quickInput.nextSeparator",
+                "when": "inQuickInput && quickInputType == 'quickPick' && !iconSelectBoxFocus && config.vzKeymap.quickOpenKeys"
+            },
+            {
+                "key": "ctrl+d",
+                "command": "quickInput.acceptInBackground",
+                "when": "inQuickInput && quickInputType == 'quickPick' && !iconSelectBoxFocus && config.vzKeymap.quickOpenKeys && (cursorAtEndOfQuickInputBox || !inputFocus)"
             },
             {
                 "key": "ctrl+m",
